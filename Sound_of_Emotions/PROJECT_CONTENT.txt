@@ -1,0 +1,7 @@
+Multimedia components demonstrated:
+1. Text: titles, scenario descriptions, instructions and quiz content.
+2. Visuals: emotion-specific color palettes, gradients, avatar silhouette and scene objects.
+3. Audio: synthesized soundscapes using oscillators and gain envelopes.
+4. Animation: animated sound rings, particles, avatar posture transitions and scene lighting.
+5. Interaction: navigation, emotion selection, sound controls, scenario selection and quiz.
+6. Integration: audio and visual changes are coordinated around the selected emotional state.

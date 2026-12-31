@@ -1,0 +1,7 @@
+/* Scroll-driven 3D layer — adds depth only; no existing interface style is changed. */
+#scene3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
+main,footer{position:relative;z-index:1}
+.topbar{z-index:20}
+.page{transform-origin:50% 0;backface-visibility:hidden}
+/* section backgrounds stay as designed; the 3D scene shows through the dark gaps */
+@media (prefers-reduced-motion:reduce){#scene3d{display:none}}

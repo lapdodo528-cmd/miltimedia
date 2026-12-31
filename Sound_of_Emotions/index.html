@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <title>Sound of Emotions | An Immersive Multimedia Experience</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scroll3d.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">◉</span> SOUND<span>OF</span>EMOTIONS</a>
+    <nav>
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="worlds">Emotion Worlds</button>
+      <button class="nav-link" data-page="human">Human Experience</button>
+      <button class="nav-link" data-page="matter">Feel the Unseen</button>
+      <button class="nav-link" data-page="soundlab">Sound Laboratory</button>
+      <button class="nav-link" data-page="quiz">Interaction Challenge</button>
+      <button class="nav-link" data-page="final">The Final Note</button>
+    </nav>
+    <button class="sound-toggle" id="globalSound" aria-label="Toggle sound">♫ <span>Sound On</span></button>
+  </header>
+
+  <main>
+    <section id="home" class="page active hero-page">
+      <div class="hero-copy">
+        <p class="eyebrow">AN INTERACTIVE MULTIMEDIA JOURNEY</p>
+        <h1>What if emotions<br>had a <em>sound?</em></h1>
+        <p class="hero-text">Step inside five emotional worlds. Listen, watch, and feel how sound can shape the way we experience a moment.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" data-page="worlds">Explore the emotions <span>↗</span></button>
+          <button class="text-btn" data-page="human">Meet the human experience</button>
+        </div>
+        <button class="hero-meta hero-next" data-page="worlds"><span class="pulse-dot"></span> CONTINUE TO THE EXPERIENCE <span class="hero-next-arrow">→</span></button>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="core-glow"></div>
+        <div class="sound-ring ring-1"></div><div class="sound-ring ring-2"></div><div class="sound-ring ring-3"></div>
+        <div class="hero-word">FEEL<br><i>EVERYTHING</i></div>
+        <div class="floating-note note-a">♪</div><div class="floating-note note-b">♫</div><div class="floating-note note-c">∿</div>
+      </div>
+    </section>
+
+    <section id="worlds" class="page section-page">
+      <div class="section-heading">
+        <p class="eyebrow">FIVE WAYS TO FEEL</p>
+        <h2>Enter an <em>emotion.</em></h2>
+        <p>Choose a world. Each emotion has its own atmosphere, soundscape, color, and movement.</p>
+      </div>
+      <div class="emotion-grid" id="emotionGrid"></div>
+      <div class="world-stage" id="worldStage">
+        <div class="stage-backdrop" id="stageBackdrop"></div>
+        <div class="stage-content">
+          <div class="stage-info">
+            <p class="eyebrow" id="stageNumber">EMOTION 01</p>
+            <h3 id="stageTitle">Happiness</h3>
+            <p id="stageDescription">A bright moment filled with warmth, energy, and possibility.</p>
+            <div class="stage-facts" id="stageFacts"></div>
+            <div class="stage-controls">
+              <button class="primary-btn" id="playEmotion">▶ Play soundscape</button>
+              <button class="outline-btn" id="stopEmotion">Ⅱ Stop</button>
+            </div>
+            <label class="volume-control">VOLUME <input id="volume" type="range" min="0" max="100" value="55"></label>
+          </div>
+          <div class="visualizer-wrap">
+            <canvas id="visualizer" width="600" height="300"></canvas>
+            <span class="visualizer-label">LIVE AUDIO VISUALIZER</span>
+          </div>
+        </div>
+        <div class="fx-layer" id="stageFx"></div>
+        <div class="stage-particles" id="stageParticles"></div>
+      </div>
+    </section>
+
+    <section id="human" class="page section-page human-page">
+      <div class="section-heading">
+        <p class="eyebrow">BEYOND THE SOUND</p>
+        <h2>The <em>Human Experience.</em></h2>
+        <p>Sound is not only something we hear. It can change how a person stands, moves, and responds to a moment.</p>
+      </div>
+      <div class="human-layout">
+        <div class="human-scene" id="humanScene" data-emotion="fear">
+          <div class="scene-sky"></div><div class="scene-light"></div>
+          <div class="fx-layer" id="sceneFx"></div>
+          <div class="scene-caption"><span class="live-dot"></span> INTERACTIVE SCENE</div>
+          <div class="scene-object" id="sceneObject"><span></span></div>
+          <div class="person-shadow"></div>
+          <div class="avatar" id="avatar">
+            <div class="avatar-head"></div><div class="avatar-neck"></div>
+            <div class="avatar-body"><div class="arm arm-left"></div><div class="arm arm-right"></div></div><div class="avatar-hand hand-left"></div><div class="avatar-hand hand-right"></div>
+            <div class="avatar-leg leg-left"></div><div class="avatar-leg leg-right"></div>
+          </div>
+          <div class="scene-ground"></div>
+          <div class="scene-subtitle" id="sceneSubtitle">A sudden sound breaks the silence...</div>
+        </div>
+        <div class="human-panel">
+          <p class="eyebrow">CHOOSE A MOMENT</p>
+          <h3>How does the body respond?</h3>
+          <p class="panel-intro">Choose the feeling that is closest to you.</p>
+          <div class="scenario-list" id="scenarioList"></div>
+          <div class="human-actions">
+            <button class="primary-btn" id="playScene">▶ Hear this feeling</button>
+          </div>
+        </div>
+      </div>
+      <p class="disclaimer">This is an artistic interpretation of emotional responses. People experience and express emotions differently.</p>
+    </section>
+
+    <section id="matter" class="page section-page matter-page">
+      <div class="section-heading">
+        <p class="eyebrow">FEEL THE UNSEEN</p>
+        <h2>An empty space. <em>Then a feeling appears.</em></h2>
+        <p>Choose an emotion and imagine it as living matter that cannot be seen in real life. It moves with the real sound that is playing: when the sound rises, the matter reacts.</p>
+      </div>
+      <div class="matter-modes"><button class="outline-btn" id="matterBlend">⊕ Blend two feelings</button><span id="matterBlendHint"></span></div>
+      <div class="matter-tabs" id="matterTabs"></div>
+      <div class="matter-screen">
+        <canvas id="matterCanvas" width="1280" height="720"></canvas>
+        <div class="matter-hint" id="matterHint">An empty space &middot; choose a feeling, then touch it</div>
+      </div>
+      <p class="matter-tip">Touch, press and drag on the screen: the matter reacts to your finger and plays notes as you move.</p>
+      <div class="matter-bar">
+        <div class="matter-text"><b id="matterLine">&nbsp;</b><span id="matterReact"></span></div>
+        <div class="matter-meter"><small>SOUND ENERGY</small><div><i id="matterLevel"></i></div></div>
+        <div class="matter-actions"><button class="outline-btn" id="matterPlay">▶ Play sound</button><button class="text-btn" id="matterStop">Stop</button></div>
+      </div>
+    </section>
+
+    <section id="soundlab" class="page section-page soundlab-page">
+      <div class="section-heading">
+        <p class="eyebrow">EMOTION SOUND LABORATORY</p>
+        <h2>See the <em>sound</em> of a feeling.</h2>
+        <p>A focused sound studio: choose a feeling, shape its tone, and watch the sound respond in real time.</p>
+      </div>
+      <div class="sl-presets-wrap"><small>START WITH AN EMOTION</small><div class="matter-tabs" id="slPresets"></div></div>
+      <div class="sl-screens">
+        <div class="sl-scope"><small>WAVEFORM &middot; the sound in time</small><canvas id="slWave" width="640" height="240"></canvas></div>
+        <div class="sl-scope"><small>SPECTRUM &middot; which frequencies are loud</small><canvas id="slSpec" width="640" height="240"></canvas></div>
+      </div>
+      <div class="sl-readout">
+        <div><small>STRONGEST FREQUENCY</small><b id="slFreq">— Hz</b></div>
+        <div><small>LOUDNESS</small><b id="slLoud">0%</b></div>
+        <div><small>WAVE SHAPE</small><b id="slShape">Original</b></div>
+      </div>
+      <div class="sl-controls">
+        <div class="sl-panel"><h4>Mix the emotions</h4><div id="slMixer"></div></div>
+        <div class="sl-panel"><h4>Change the sound</h4>
+          <label class="sl-row"><span>Pitch</span><input type="range" id="slPitch" min="-12" max="12" value="0"><b id="slPitchV">0 semitones</b></label>
+          <label class="sl-row"><span>Speed</span><input type="range" id="slSpeed" min="50" max="200" value="100"><b id="slSpeedV">100%</b></label>
+          <label class="sl-row"><span>Brightness</span><input type="range" id="slBright" min="0" max="100" value="50"><b id="slBrightV">5000 Hz</b></label>
+          <label class="sl-row"><span>Echo</span><input type="range" id="slEcho" min="0" max="80" value="25"><b id="slEchoV">25%</b></label>
+          <div class="sl-waves"><span>Wave shape</span><button class="sl-wave" data-w="original">Original</button><button class="sl-wave" data-w="sine">Sine</button><button class="sl-wave" data-w="triangle">Triangle</button><button class="sl-wave" data-w="square">Square</button><button class="sl-wave" data-w="sawtooth">Saw</button></div>
+        </div>
+      </div>
+      <div class="sl-actions"><button class="primary-btn" id="slStart">▶ Start the lab</button><button class="outline-btn" id="slStop">Stop</button><span id="slStatus">Press Start, then play with the sliders.</span></div>
+    </section>
+
+    <section id="quiz" class="page section-page quiz-page">
+      <div class="section-heading">
+        <p class="eyebrow">EMOTIONAL INTERACTION CHALLENGE</p>
+        <h2>Discover your <em>sound.</em></h2>
+        <p>Answer five thoughtful questions about how you respond to everyday situations. Your result highlights the emotional pattern most reflected in your answers.</p>
+      </div>
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-progress"><span id="progressBar"></span></div>
+        <p class="eyebrow" id="questionCount">QUESTION 01 / 05</p>
+        <h3 id="questionText">Which atmosphere feels closest to you right now?</h3>
+        <div class="answers" id="answers"></div>
+        <button class="primary-btn" id="nextQuestion" disabled>Continue <span>→</span></button>
+      </div>
+      <div class="quiz-result hidden" id="quizResult">
+        <p class="eyebrow">YOUR EMOTIONAL SOUND</p><h3 id="resultTitle">Calmness</h3>
+        <p id="resultText"></p>
+        <div class="result-actions"><button class="primary-btn" id="hearResult">▶ Hear it</button><button class="outline-btn" id="exploreResult">Feel it as living matter</button><button class="outline-btn" id="retryQuiz">Try again</button><button class="text-btn" data-page="final">Finish the experience →</button></div>
+      </div>
+    </section>
+
+    <section id="final" class="page final-page">
+      <div class="final-rings"><i></i><i></i><i></i></div>
+      <p class="eyebrow">THE END OF THE JOURNEY</p>
+      <h2>Feelings stay.<br><em>Sounds fade.</em></h2>
+      <p>Every emotion has a story. Thank you for listening, exploring, and feeling it with us.</p>
+      <div class="final-actions">
+        <button class="primary-btn" data-page="home">Experience it again ↗</button>
+        <button class="outline-btn" data-page="worlds">Explore the emotions</button>
+      </div>
+      <div class="project-credits"><p>PROJECT BY</p><h3>Dina Bdour</h3><p>IN COLLABORATION WITH</p><div class="team-names"><span>Shahed</span><span>Aya</span><span>Maryam</span></div></div>
+    </section>
+  </main>
+
+  <footer><span>SOUND OF EMOTIONS</span><span>AN IMMERSIVE MULTIMEDIA PROJECT · 2026</span></footer>
+  <script src="script.js"></script>
+  <script src="three.min.js"></script>
+  <script src="scroll3d.js"></script>
+</body>
+</html>
